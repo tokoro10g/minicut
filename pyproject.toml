@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "minicut"
+version = "0.1.0"
+description = "Local browser app for dataset video trimming and cropping"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Minicut" }
+]
+dependencies = [
+  "fastapi>=0.116.0",
+  "uvicorn>=0.31.0",
+  "pydantic>=2.9.0"
+]
+
+[project.scripts]
+minicut = "minicut.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/minicut"]
+
+[tool.hatch.build]
+include = [
+  "src/minicut/static/**",
+  "src/minicut/**/*.py",
+  "README.md"
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0"
+]

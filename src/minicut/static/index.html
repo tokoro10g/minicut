@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minicut</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Minicut</h1>
+      <p>Trim and crop for dataset preprocessing</p>
+    </header>
+
+    <main class="layout">
+      <div class="sidebar-column">
+        <section class="panel" id="workspace-panel">
+          <h2>Workspace Videos</h2>
+          <div class="workspace-controls">
+            <button id="refresh-videos">Refresh</button>
+            <label class="workspace-sort-label" for="workspace-sort">
+              Sort
+              <select id="workspace-sort">
+                <option value="name">Name</option>
+                <option value="processed" selected>Processed Count</option>
+              </select>
+            </label>
+            <label class="workspace-sort-label" for="workspace-sort-direction">
+              Order
+              <select id="workspace-sort-direction">
+                <option value="asc">Asc</option>
+                <option value="desc">Desc</option>
+              </select>
+            </label>
+          </div>
+          <ul id="video-list"></ul>
+        </section>
+
+        <section class="panel" id="jobs-panel">
+          <h2>Process</h2>
+          <pre id="operation-preview"></pre>
+          <p id="job-status">No active job</p>
+        </section>
+      </div>
+
+      <section class="panel" id="editor-panel">
+        <h2>Editor</h2>
+        <div class="stats-card">
+          <h3>Original Video</h3>
+          <div class="video-stage" id="video-stage">
+            <video id="video-player"></video>
+            <div id="crop-overlay" class="crop-overlay">
+              <div id="crop-box" class="crop-box"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="stats-table" id="original-stats-table">
+              <tbody>
+                <tr><th>status</th><td>Select a video</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="editor-actions">
+            <button id="video-play-toggle" type="button">Play</button>
+            <button id="process-btn" disabled>Run Trim + Crop</button>
+            <label class="scrub-label">Time<input id="video-scrub" type="range" min="0" max="0" value="0" step="0.01" /></label>
+            <span id="video-time">0.00 / 0.00</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <label>
+            Trim Mode
+            <select id="trim-mode">
+              <option value="seconds" selected>Seconds</option>
+              <option value="frames">Frames</option>
+            </select>
+          </label>
+          <label>Output FPS<input id="output-fps" type="number" min="0.1" step="0.1" value="24" /></label>
+          <label>Trim Begin (s)<input id="trim-start" type="number" min="0" step="0.1" value="0" /></label>
+          <label id="duration-seconds-label">Duration (s)<input id="trim-duration-seconds" type="number" min="0.1" step="0.1" value="4" /></label>
+          <label id="duration-frames-label">Duration (frame)<input id="trim-duration-frames" type="number" min="1" step="1" value="24" /></label>
+          <label>Crop X<input id="crop-x" type="number" min="0" step="1" value="0" /></label>
+          <label>Crop Y<input id="crop-y" type="number" min="0" step="1" value="0" /></label>
+          <label>Crop Width<input id="crop-width" type="number" min="1" step="1" value="1" /></label>
+          <label>Crop Height<input id="crop-height" type="number" min="1" step="1" value="1" /></label>
+        </div>
+        <p id="trim-mode-hint" class="hint">Seconds mode uses Duration (s). Frames mode uses Duration (frame) at Output FPS.</p>
+        <div class="editor-actions">
+          <button id="preview-trim-btn" type="button">Preview Trim Range</button>
+          <button id="seek-begin-btn" type="button">Seek to Begin</button>
+          <button id="seek-end-btn" type="button">Seek to End</button>
+          <p id="trim-preview-status">Preview idle</p>
+        </div>
+
+        <div class="processed-list-panel">
+          <h3>Processed Videos</h3>
+          <div class="table-wrap">
+            <table class="processed-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>FPS</th>
+                  <th>Duration</th>
+                  <th>Size</th>
+                  <th>Modified</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="processed-list-body">
+                <tr><td colspan="6">No processed videos found</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">Use Preview to load a processed video in the panel above.</p>
+
+          <div id="processed-preview-panel" class="stats-card processed-preview-panel">
+            <h3>Processed Preview</h3>
+            <p id="processed-preview-status" class="hint">No processed video selected</p>
+            <div class="media-row">
+              <video id="processed-preview-video" class="hidden" controls></video>
+              <table class="stats-table" id="processed-stats-table">
+                <tbody>
+                  <tr><th>status</th><td>None</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>
