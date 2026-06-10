@@ -1,4 +1,4 @@
-import { deleteProcessedFile, getProcessedVideos } from '../../shared/api.js';
+import { buildMediaFileUrl, deleteProcessedFile, getProcessedVideos } from '../../shared/api.js';
 import { formatBytes, formatDate } from './utils.js';
 import { renderStatsTable } from './stats.js';
 
@@ -26,7 +26,7 @@ export function createProcessedVideosController({
 
     selectedProcessedPath = stats.path;
     processedPreviewStatusEl.textContent = `Previewing ${stats.name}`;
-    processedPreviewVideoEl.src = `/api/media/file?path=${encodeURIComponent(stats.path)}`;
+    processedPreviewVideoEl.src = buildMediaFileUrl(stats.path, { cacheBust: true });
     processedPreviewVideoEl.classList.remove('hidden');
     renderStatsTable(processedStatsTable, stats, 'None');
   }
@@ -79,7 +79,7 @@ export function createProcessedVideosController({
 
       const openLink = document.createElement('a');
       openLink.className = 'text-link';
-      openLink.href = `/api/media/file?path=${encodeURIComponent(item.path)}`;
+      openLink.href = buildMediaFileUrl(item.path, { cacheBust: true });
       openLink.target = '_blank';
       openLink.rel = 'noopener noreferrer';
       openLink.textContent = 'Open';

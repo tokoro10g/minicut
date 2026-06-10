@@ -59,3 +59,12 @@ export async function getJob(jobId) {
   if (!res.ok) throw new Error(await res.text());
   return await res.json();
 }
+
+export function buildMediaFileUrl(path, { cacheBust = false } = {}) {
+  const url = new URL('/api/media/file', window.location.origin);
+  url.searchParams.set('path', path);
+  if (cacheBust) {
+    url.searchParams.set('_t', String(Date.now()));
+  }
+  return url.toString();
+}

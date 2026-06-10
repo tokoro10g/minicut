@@ -1,4 +1,4 @@
-import { getMediaStats } from '../../shared/api.js';
+import { buildMediaFileUrl, getMediaStats } from '../../shared/api.js';
 import { createCropStageController } from './cropStage.js';
 import { createProcessedVideosController } from './processedVideos.js';
 import { renderStatsTable } from './stats.js';
@@ -236,7 +236,7 @@ export function createEditorModule() {
 
   async function select(video) {
     current = video;
-    player.src = `/api/media/file?path=${encodeURIComponent(video.path)}`;
+    player.src = buildMediaFileUrl(video.path, { cacheBust: true });
     player.controls = false;
 
     const originalStats = await getMediaStats(video.path);

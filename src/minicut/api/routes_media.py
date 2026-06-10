@@ -64,7 +64,14 @@ def get_file(path: str, state: AppState = Depends(get_app_state)) -> FileRespons
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    return FileResponse(source)
+    return FileResponse(
+        source,
+        headers={
+            'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+            'Pragma': 'no-cache',
+            'Expires': '0',
+        },
+    )
 
 
 @router.get("/processed-preview", response_model=ProcessedVideoPreviewResponse)
